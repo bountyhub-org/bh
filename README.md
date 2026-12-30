@@ -1,64 +1,28 @@
 # BountyHub CLI
 
-`bh` is BountyHub CLI tool that allows you to interact with the BountyHub API.
-The idea is to provide a way to interact with the API from the terminal.
-
-This is especially important for the BountyHub Runner. It can be used to download the results of previous runs
-and use it in your pipeline.
-
-## Quick Links
-
-- [Installation](#installation)
-- [Auto completion](#auto-completion)
+> **Moved:** `bh` is now maintained in the BountyHub monorepo
+> (`bountyhub-rs/crates/bh`). This repository is no longer maintained.
+> Do not use the old `cargo install bh` instructions or binaries from this
+> repository's releases page — they predate the rewritten CLI and are outdated.
 
 ## Installation
 
-### Install from [crates.io](https://crates.io/crates/bh)
+Install the current `bh` binary from the latest BountyHub runner release
+(downloaded from `https://api.bountyhub.org/runner/...` and verified against
+the release `SHA256SUMS`):
 
 ```bash
-cargo install bh
+curl -fsSL https://api.bountyhub.org/bh/install.sh | sh
 ```
 
-### Install using a release
+The installer picks the target from `uname` and installs `bh` to
+`/usr/local/bin` when writable, otherwise `~/.local/bin`. Set
+`BOUNTYHUB_INSTALL_DIR` to choose another directory, `BOUNTYHUB_BH_VERSION`
+to pin a release, or `BOUNTYHUB_DOWNLOAD_BASE` to override the release
+endpoint.
 
-1. Download the latest release from the [releases page](https://github.com/bountyhub-org/bh/releases)
-1. Extract the archive
-1. Move the `bh` binary to a directory in your PATH
-1. Run `bh --help` to see if the installation was successful
+## Documentation
 
-### Install from source
-
-1. Clone the repository
-1. Change into the directory
-1. Run `cargo install --path .`
-
-## Auto completion
-
-To enable auto-completion, you can run the following command:
-
-If you are not sure which shell you are using, you can run the following command:
-
-```bash
-echo $SHELL
-```
-
-You can run the following command to see what shells are available:
-
-```bash
-bh completion --help
-```
-
-### Examples:
-
-#### Bash
-
-```bash
-source <(bh completion bash)
-```
-
-#### Zsh
-```bash
-source <(bh completion zsh)
-```
-
-
+- Overview and configuration: https://docs.bountyhub.org/bh/overview
+- Command reference: https://docs.bountyhub.org/bh/commands
+- Examples: https://docs.bountyhub.org/bh/examples
